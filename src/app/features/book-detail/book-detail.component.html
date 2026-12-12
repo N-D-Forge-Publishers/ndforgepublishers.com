@@ -10,9 +10,12 @@
       </nav>
     </div>
     <div class="wrap detail__grid">
-      <div class="cover" [class.cover--image]="b.image" [style.--accent]="'var(' + genreVar() + ')'">
-        @if (b.image; as image) {
+      <div class="cover" [class.cover--image]="b.image && failedCover() !== b.slug" [style.--accent]="'var(' + genreVar() + ')'">
+        @if (failedCover() !== b.slug && b.image; as image) {
+          <span class="skeleton cover__placeholder" aria-hidden="true"></span>
           <img
+            forgeCoverImage
+            (coverError)="failedCover.set(b.slug)"
             class="cover__img"
             [src]="'assets/covers/' + image + '-800.webp'"
             [srcset]="'assets/covers/' + image + '-400.webp 400w, assets/covers/' + image + '-800.webp 800w'"

@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 76px;
+  height: var(--header-height);
 }
 
 .wordmark {
@@ -89,7 +89,7 @@
   .menu-toggle { display: flex; }
   .nav {
     position: absolute;
-    top: 76px;
+    top: var(--header-height);
     left: 0;
     right: 0;
     background: var(--color-char);

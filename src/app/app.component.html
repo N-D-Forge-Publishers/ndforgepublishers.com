@@ -1,5 +1,13 @@
 <forge-header></forge-header>
-<main id="main">
-  <router-outlet></router-outlet>
+<main id="main" [attr.aria-busy]="loading.skeleton() ? 'true' : null">
+  @if (loading.failedUrl(); as url) {
+    <forge-route-error [url]="url" />
+  } @else if (loading.skeleton()) {
+    <forge-page-skeleton [kind]="loading.skeleton()!" />
+  }
+  <!-- The current page stays mounted (hidden) during loading, so nothing is lost if the navigation is cancelled. -->
+  <div [hidden]="loading.skeleton() || loading.failedUrl()">
+    <router-outlet></router-outlet>
+  </div>
 </main>
 <forge-footer></forge-footer>

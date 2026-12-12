@@ -1,7 +1,10 @@
 <a class="card" [routerLink]="['/books', book().slug]">
-  <div class="cover" [class.cover--image]="book().image" [style.--accent]="'var(' + genreVar() + ')'">
-    @if (book().image; as image) {
+  <div class="cover" [class.cover--image]="book().image && !coverFailed()" [style.--accent]="'var(' + genreVar() + ')'">
+    @if (!coverFailed() && book().image; as image) {
+      <span class="skeleton cover__placeholder" aria-hidden="true"></span>
       <img
+        forgeCoverImage
+        (coverError)="coverFailed.set(true)"
         class="cover__img"
         [src]="'assets/covers/' + image + '-400.webp'"
         [srcset]="'assets/covers/' + image + '-400.webp 400w, assets/covers/' + image + '-800.webp 800w'"

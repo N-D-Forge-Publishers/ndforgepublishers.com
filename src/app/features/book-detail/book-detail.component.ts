@@ -1,15 +1,16 @@
-import { Component, computed, effect, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BooksService } from '../../core/services/books.service';
 import { GENRE_META } from '../../core/data/genres.data';
 import { SeoService } from '../../core/seo/seo.service';
 import { bookPath, bookSchema, breadcrumbSchema, webPageSchema } from '../../core/seo/schema';
 import { BookCardComponent } from '../../shared/components/book-card/book-card.component';
+import { CoverImageDirective } from '../../shared/loading/cover-image.directive';
 
 @Component({
   selector: 'forge-book-detail',
   standalone: true,
-  imports: [RouterLink, BookCardComponent],
+  imports: [RouterLink, BookCardComponent, CoverImageDirective],
   templateUrl: './book-detail.component.html',
   styleUrl: './book-detail.component.scss',
 })
@@ -21,6 +22,9 @@ export class BookDetailComponent {
   private readonly seo = inject(SeoService);
 
   protected readonly book = computed(() => this.booksService.getBySlug(this.slug() ?? ''));
+
+  /** Slug whose cover failed to load (keyed by slug: this component is reused across books). */
+  protected readonly failedCover = signal<string | null>(null);
 
   /**
    * Title without its subtitle ("Understanding Angular"), unless another book

@@ -1,12 +1,13 @@
 // Production build: prerenders every route to static HTML, then writes the
-// files search engines and GitHub Pages need.
-//   npm run build    -> dist/forge-publishers/browser
-//   npm run deploy   -> same, then replaces docs/ (served by GitHub Pages)
-// The public URL comes from site.config.json (siteUrl).
+// files search engines need.
+//   npm run build    -> dist/forge-publishers/browser (what Vercel serves, see vercel.json)
+//   npm run deploy   -> same, then replaces docs/ (only for GitHub Pages hosting)
+// The public URL is resolved by scripts/lib/site.mjs.
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { readCatalog } from './lib/catalog.mjs';
+import { writeSiteConfig } from './lib/site.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = join(ROOT, 'dist/forge-publishers/browser');
@@ -15,9 +16,7 @@ const DOCS = join(ROOT, 'docs');
 /** Every non-book page. Keep in sync with src/app/app.routes.ts. */
 const STATIC_ROUTES = ['', 'about', 'contact', 'privacy'];
 
-const config = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
-const siteUrl = config.siteUrl.endsWith('/') ? config.siteUrl : `${config.siteUrl}/`;
-const { hostname, pathname: baseHref } = new URL(siteUrl);
+const { siteUrl, hostname, baseHref } = writeSiteConfig();
 const books = readCatalog();
 
 // 1. Routes to prerender. '404' renders the not-found page for 404.html.
@@ -30,12 +29,12 @@ execFileSync(join(ROOT, 'node_modules/.bin/ng'), ['build', '--base-href', baseHr
   stdio: 'inherit',
 });
 
-// 3. GitHub Pages serves 404.html (with a 404 status) for any unknown URL.
+// 3. Vercel and GitHub Pages serve 404.html (with a 404 status) for any unknown URL.
 const notFoundDir = join(OUT, '404');
 renameSync(join(notFoundDir, 'index.html'), join(OUT, '404.html'));
 rmSync(notFoundDir, { recursive: true });
 
-// 4. sitemap.xml — page URLs end in '/' because GitHub Pages serves <route>/index.html there.
+// 4. sitemap.xml — page URLs end in '/' to match the canonical tags (trailingSlash in vercel.json).
 const coverOf = new Map(books.map((b) => [`books/${b.slug}`, b.image]));
 const urls = pages.map((p) => {
   const loc = siteUrl + (p ? `${p}/` : '');
@@ -54,14 +53,12 @@ ${urls.join('\n')}
 `
 );
 
-// 5. robots.txt. Crawlers only read it at the domain root, so it takes effect
-//    with a custom domain; on <org>.github.io/<repo>/ submit the sitemap in
-//    Search Console instead (see SEO.md).
+// 5. robots.txt (crawlers only read it at a domain root, which is where Vercel serves it).
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`);
 
-// 6. GitHub Pages extras: serve files as-is, and bind a custom domain if configured.
+// 6. GitHub Pages extras (ignored by Vercel): serve files as-is; bind a custom domain.
 writeFileSync(join(OUT, '.nojekyll'), '');
-if (!hostname.endsWith('.github.io')) writeFileSync(join(OUT, 'CNAME'), `${hostname}\n`);
+if (!/\.(github\.io|vercel\.app)$|^localhost$/.test(hostname)) writeFileSync(join(OUT, 'CNAME'), `${hostname}\n`);
 
 console.log(`\nPrerendered ${pages.length} pages + 404.html for ${siteUrl}`);
 

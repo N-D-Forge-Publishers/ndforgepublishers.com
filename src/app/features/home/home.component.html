@@ -30,6 +30,8 @@
     <div class="grid grid--featured">
       @for (book of featured; track book.slug) {
         <forge-book-card [book]="book" />
+      } @empty {
+        <p class="grid__empty">New titles are on the way — check back soon.</p>
       }
     </div>
   </div>
@@ -45,6 +47,8 @@
     <div class="grid grid--catalog">
       @for (book of books(); track book.slug) {
         <forge-book-card [book]="book" />
+      } @empty {
+        <p class="grid__empty">The catalog is being updated — check back soon.</p>
       }
     </div>
   </div>

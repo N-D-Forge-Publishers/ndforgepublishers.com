@@ -3,7 +3,9 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SeoService } from '../../core/seo/seo.service';
 import { breadcrumbSchema, webPageSchema } from '../../core/seo/schema';
+import { MAIL_HANDOFF_MS, openMailto } from '../../core/mailto';
 import { SITE } from '../../core/seo/site';
+import { BusyDirective } from '../../shared/loading/busy.directive';
 
 interface ContactForm {
   name: string;
@@ -15,7 +17,7 @@ interface ContactForm {
 @Component({
   selector: 'forge-contact',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, BusyDirective],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
 })
@@ -49,20 +51,27 @@ export class ContactComponent {
   };
 
   protected readonly submitted = signal(false);
+  /** True while handing the message to the email app; blocks double submits. */
+  protected readonly sending = signal(false);
 
   /**
-   * The site is static (no backend), so this opens the visitor's email app
-   * with the message pre-filled and addressed to SITE.email. To receive
-   * submissions without an email app, swap this for a form service
-   * (Formspree, Netlify Forms, a Cloud Function, etc.).
+   * Opens the visitor's email app with the message pre-filled (see core/mailto.ts).
+   * To receive submissions without an email app, swap openMailto for a form
+   * service (Formspree, a Vercel Function, etc.).
    */
   submit(): void {
-    const { name, email, reason, message } = this.form;
-    if (!name.trim() || !email.trim() || !message.trim()) return;
-    const subject = `${reason} — ${name}`;
+    if (this.sending()) return;
+    const name = this.form.name.trim();
+    const email = this.form.email.trim();
+    const message = this.form.message.trim();
+    if (!name || !email || !message) return;
+    const subject = `${this.form.reason} — ${name}`;
     const body = `${message}\n\n—\n${name}\n${email}`;
-    this.doc.location.href =
-      `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    this.submitted.set(true);
+    this.sending.set(true);
+    openMailto(this.doc, subject, body);
+    setTimeout(() => {
+      this.sending.set(false);
+      this.submitted.set(true);
+    }, MAIL_HANDOFF_MS);
   }
 }

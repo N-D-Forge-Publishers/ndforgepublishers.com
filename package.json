@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "scripts": {
     "ng": "ng",
+    "site-config": "node scripts/lib/site.mjs",
+    "prestart": "node scripts/lib/site.mjs",
     "start": "ng serve",
     "build": "node scripts/build.mjs",
     "deploy": "node scripts/build.mjs --deploy",
     "images": "node scripts/build-images.mjs",
+    "prewatch": "node scripts/lib/site.mjs",
     "watch": "ng build --watch --configuration development"
   },
   "private": true,
@@ -30,5 +33,8 @@
     "@angular/cli": "^18.2.0",
     "@angular/compiler-cli": "^18.2.0",
     "typescript": "~5.5.0"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

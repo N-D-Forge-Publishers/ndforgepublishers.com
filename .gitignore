@@ -6,3 +6,4 @@ npm-debug.log
 .DS_Store
 /.idea
 /routes.txt
+/src/app/core/seo/site.generated.json

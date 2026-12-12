@@ -55,6 +55,7 @@
   display: grid;
   gap: 28px;
 }
+.grid__empty { grid-column: 1 / -1; color: var(--color-ink-soft); }
 .grid--featured,
 .grid--catalog {
   grid-template-columns: repeat(4, 1fr);

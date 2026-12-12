@@ -7,6 +7,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
+  host: { '(document:keydown.escape)': 'closeMenu()' },
 })
 export class HeaderComponent {
   protected readonly menuOpen = signal(false);

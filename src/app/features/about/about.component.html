@@ -76,6 +76,8 @@
         <ul class="author-card__books">
           @for (book of books(); track book.slug) {
             <li><a [routerLink]="['/books', book.slug]">{{ book.title }}</a></li>
+          } @empty {
+            <li>New titles are on the way.</li>
           }
         </ul>
       </div>
