@@ -1,0 +1,53 @@
+<label class="tf__label" [class.sr-only]="hideLabel()" [for]="id">{{ label() }}</label>
+
+@if (multiline()) {
+  <textarea
+    #ctl
+    class="tf__control tf__control--area"
+    [id]="id"
+    [attr.name]="name()"
+    [attr.autocomplete]="autocomplete()"
+    [attr.placeholder]="placeholder() || null"
+    [attr.maxlength]="maxlength() ?? null"
+    [attr.aria-required]="required() || null"
+    [attr.aria-invalid]="showError() || null"
+    [attr.aria-describedby]="showError() ? id + '-err' : counter() ? id + '-count' : null"
+    [rows]="rows()"
+    [disabled]="disabled()"
+    (input)="onInput($any($event.target).value)"
+    (blur)="onBlur()"
+  ></textarea>
+} @else {
+  <input
+    #ctl
+    class="tf__control"
+    [id]="id"
+    [type]="type()"
+    [attr.name]="name()"
+    [attr.autocomplete]="autocomplete()"
+    [attr.inputmode]="type() === 'email' ? 'email' : null"
+    [attr.autocapitalize]="type() === 'email' ? 'off' : null"
+    [attr.spellcheck]="type() === 'email' ? 'false' : null"
+    [attr.enterkeyhint]="enterKeyHint()"
+    [attr.placeholder]="placeholder() || null"
+    [attr.maxlength]="maxlength() ?? null"
+    [attr.aria-required]="required() || null"
+    [attr.aria-invalid]="showError() || null"
+    [attr.aria-describedby]="showError() ? id + '-err' : null"
+    [disabled]="disabled()"
+    (input)="onInput($any($event.target).value)"
+    (blur)="onBlur()"
+  />
+}
+
+@if (showError()) {
+  <p class="tf__error" [id]="id + '-err'">
+    <svg class="tf__error-icon" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M8 4.5v4.2M8 11.2v.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+    {{ error() }}
+  </p>
+} @else if (counter()) {
+  <p class="tf__count" [id]="id + '-count'">{{ counter() }}</p>
+}

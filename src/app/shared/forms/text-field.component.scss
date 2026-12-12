@@ -1,0 +1,91 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tf__label {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.tf__control {
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  background: var(--field-bg);
+  color: var(--field-fg);
+  /* 16px: iOS Safari zooms the page when focusing text smaller than this. */
+  font: 16px/1.45 var(--font-body);
+  box-shadow: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.tf__control::placeholder { color: var(--field-placeholder); opacity: 1; }
+@media (hover: hover) { .tf__control:hover { border-color: var(--field-border-hover); } }
+.tf__control:focus {
+  outline: none;
+  border-color: var(--color-ember);
+  box-shadow: 0 0 0 3px var(--field-ring);
+}
+.tf__control:disabled { opacity: 0.6; cursor: not-allowed; }
+.tf__control--area {
+  resize: none;
+  overflow-y: auto;
+  max-height: 420px;
+}
+/* Browser autofill would otherwise paint its own yellow/blue background. */
+.tf__control:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px var(--field-bg) inset;
+  -webkit-text-fill-color: var(--field-fg);
+  caret-color: var(--field-fg);
+}
+
+:host(.tf--invalid) .tf__control { border-color: var(--field-error); }
+:host(.tf--invalid) .tf__control:focus { box-shadow: 0 0 0 3px var(--field-error-ring); }
+
+.tf__error,
+.tf__count {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.tf__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--field-error);
+}
+.tf__error-icon { flex: none; width: 15px; height: 15px; margin-top: 1px; }
+.tf__count { align-self: flex-end; color: var(--color-ink-soft); }
+
+:host {
+  --field-bg: var(--color-parchment-soft);
+  --field-fg: var(--color-ink);
+  --field-border: var(--color-line);
+  --field-border-hover: rgba(33, 28, 22, 0.32);
+  --field-placeholder: rgba(33, 28, 22, 0.45);
+  --field-ring: rgba(193, 68, 14, 0.18);
+  --field-error: #A3330A;
+  --field-error-ring: rgba(163, 51, 10, 0.18);
+}
+:host(.tf--dark) {
+  --field-bg: rgba(237, 230, 214, 0.06);
+  --field-fg: var(--color-parchment-soft);
+  --field-border: var(--color-line-dark);
+  --field-border-hover: rgba(237, 230, 214, 0.32);
+  --field-placeholder: rgba(237, 230, 214, 0.45);
+  --field-ring: rgba(226, 112, 58, 0.25);
+  --field-error: #F0956A;
+  --field-error-ring: rgba(240, 149, 106, 0.22);
+}
+:host(.tf--dark) .tf__control:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px #2B2622 inset; }

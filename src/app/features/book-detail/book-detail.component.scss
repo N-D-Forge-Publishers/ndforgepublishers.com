@@ -80,7 +80,7 @@
   color: var(--color-ink-soft);
 }
 .breadcrumbs li + li::before { content: '/'; margin-right: 6px; opacity: 0.5; }
-.breadcrumbs a:hover { color: var(--color-ember); }
+@media (hover: hover) { .breadcrumbs a:hover { color: var(--color-ember); } }
 .breadcrumbs [aria-current] { color: var(--color-ink); }
 
 .detail__content .tag { margin-bottom: 16px; }

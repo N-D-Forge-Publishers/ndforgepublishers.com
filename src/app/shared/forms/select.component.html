@@ -1,0 +1,58 @@
+<span class="sel__label" [class.sr-only]="hideLabel()" [id]="id + '-label'" (click)="trigger.focus()">{{ label() }}</span>
+
+<div class="sel__wrap">
+  <button
+    #trigger
+    type="button"
+    class="sel__trigger"
+    role="combobox"
+    aria-haspopup="listbox"
+    [id]="id"
+    [attr.name]="name()"
+    [attr.aria-labelledby]="id + '-label'"
+    [attr.aria-controls]="id + '-list'"
+    [attr.aria-expanded]="open()"
+    [attr.aria-activedescendant]="open() ? optionId(active()) : null"
+    [disabled]="disabled()"
+    (click)="toggle()"
+    (keydown)="onKeydown($event)"
+    (blur)="onBlur()"
+  >
+    <span class="sel__value" [class.sel__value--empty]="!value()">{{ value() ?? 'Choose…' }}</span>
+    <svg class="sel__chevron" [class.sel__chevron--open]="open()" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  @if (open()) {
+    <ul
+      #list
+      class="sel__list"
+      [class.sel__list--up]="dropUp()"
+      role="listbox"
+      tabindex="-1"
+      [id]="id + '-list'"
+      [attr.aria-labelledby]="id + '-label'"
+    >
+      @for (opt of options(); track opt; let i = $index) {
+        <li
+          class="sel__option"
+          role="option"
+          [id]="optionId(i)"
+          [class.sel__option--active]="i === active()"
+          [attr.aria-selected]="i === selectedIndex()"
+          (mousedown)="$event.preventDefault()"
+          (pointerenter)="active.set(i)"
+          (click)="choose(i)"
+        >
+          <span>{{ opt }}</span>
+          @if (i === selectedIndex()) {
+            <svg class="sel__check" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>

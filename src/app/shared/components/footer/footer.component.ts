@@ -1,15 +1,17 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { MAIL_HANDOFF_MS, openMailto } from '../../../core/mailto';
 import { SITE } from '../../../core/seo/site';
 import { BusyDirective } from '../../loading/busy.directive';
+import { focusFirstInvalid } from '../../forms/focus-first-invalid';
+import { TextFieldComponent } from '../../forms/text-field.component';
 
 @Component({
   selector: 'forge-footer',
   standalone: true,
-  imports: [RouterLink, FormsModule, BusyDirective],
+  imports: [RouterLink, FormsModule, BusyDirective, TextFieldComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })
@@ -26,9 +28,13 @@ export class FooterComponent {
    * Swap for a mailing-list provider (Buttondown, Mailchimp, etc.) to collect
    * addresses automatically.
    */
-  subscribe(): void {
+  subscribe(ngForm: NgForm): void {
+    if (this.sending()) return;
+    if (ngForm.invalid) {
+      focusFirstInvalid(this.doc, '.newsletter-form');
+      return;
+    }
     const email = this.email.trim();
-    if (!email || this.sending()) return;
     const body = `Please add ${email} to the N&D Forge Publishers newsletter.`;
     this.sending.set(true);
     openMailto(this.doc, 'Newsletter sign-up', body);

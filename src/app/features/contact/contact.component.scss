@@ -28,27 +28,6 @@
   gap: 18px;
   max-width: 480px;
 }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field label {
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-ink-soft);
-}
-.field input,
-.field select,
-.field textarea {
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  padding: 11px 13px;
-  font-family: var(--font-body);
-  font-size: 15px;
-  background: var(--color-parchment-soft);
-  color: var(--color-ink);
-}
-.field textarea { resize: vertical; }
 .contact-form .btn { align-self: flex-start; margin-top: 6px; }
 
 .success-panel {

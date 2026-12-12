@@ -1,11 +1,14 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { SeoService } from '../../core/seo/seo.service';
 import { breadcrumbSchema, webPageSchema } from '../../core/seo/schema';
 import { MAIL_HANDOFF_MS, openMailto } from '../../core/mailto';
+import { focusFirstInvalid } from '../../shared/forms/focus-first-invalid';
 import { SITE } from '../../core/seo/site';
 import { BusyDirective } from '../../shared/loading/busy.directive';
+import { SelectComponent } from '../../shared/forms/select.component';
+import { TextFieldComponent } from '../../shared/forms/text-field.component';
 
 interface ContactForm {
   name: string;
@@ -17,13 +20,21 @@ interface ContactForm {
 @Component({
   selector: 'forge-contact',
   standalone: true,
-  imports: [FormsModule, BusyDirective],
+  imports: [FormsModule, BusyDirective, TextFieldComponent, SelectComponent],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
 })
 export class ContactComponent {
   private readonly doc = inject(DOCUMENT);
   protected readonly email = SITE.email;
+  protected readonly reasons = [
+    'General inquiry',
+    'Manuscript submission',
+    'Rights & permissions',
+    'Press',
+    'Bookstore / distributor',
+    'Other',
+  ] as const;
 
   constructor() {
     const title = 'Contact, Submissions & Rights | N&D Forge Publishers';
@@ -59,12 +70,15 @@ export class ContactComponent {
    * To receive submissions without an email app, swap openMailto for a form
    * service (Formspree, a Vercel Function, etc.).
    */
-  submit(): void {
+  submit(ngForm: NgForm): void {
     if (this.sending()) return;
+    if (ngForm.invalid) {
+      focusFirstInvalid(this.doc, '.contact-form');
+      return;
+    }
     const name = this.form.name.trim();
     const email = this.form.email.trim();
     const message = this.form.message.trim();
-    if (!name || !email || !message) return;
     const subject = `${this.form.reason} — ${name}`;
     const body = `${message}\n\n—\n${name}\n${email}`;
     this.sending.set(true);

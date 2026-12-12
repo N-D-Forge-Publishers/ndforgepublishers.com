@@ -43,17 +43,20 @@
           the list. Nothing opened? Email <a [href]="'mailto:' + siteEmail">{{ siteEmail }}</a>.
         </p>
       } @else {
-        <form class="newsletter-form" ngNativeValidate (ngSubmit)="subscribe()">
-          <label class="sr-only" for="newsletter-email">Email address</label>
-          <input
-            id="newsletter-email"
+        <form class="newsletter-form" #newsletterForm="ngForm" (ngSubmit)="subscribe(newsletterForm)">
+          <forge-text-field
+            class="newsletter-form__field"
+            label="Email address"
+            hideLabel
+            tone="dark"
             type="email"
             name="email"
             placeholder="you@example.com"
             autocomplete="email"
+            enterKeyHint="go"
             maxlength="254"
-            [(ngModel)]="email"
             required
+            [(ngModel)]="email"
           />
           <button class="btn btn--primary" type="submit" [forgeBusy]="sending()" busyLabel="">Sign up</button>
         </form>

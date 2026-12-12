@@ -22,30 +22,11 @@
           <button class="btn btn--ghost-light" type="button" (click)="submitted.set(false)">Edit message</button>
         </div>
       } @else {
-        <form class="contact-form" ngNativeValidate (ngSubmit)="submit()">
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" maxlength="120" [(ngModel)]="form.name" required />
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" [(ngModel)]="form.email" required />
-          </div>
-          <div class="field">
-            <label for="reason">Reason</label>
-            <select id="reason" name="reason" [(ngModel)]="form.reason">
-              <option>General inquiry</option>
-              <option>Manuscript submission</option>
-              <option>Rights & permissions</option>
-              <option>Press</option>
-              <option>Bookstore / distributor</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="6" maxlength="5000" [(ngModel)]="form.message" required></textarea>
-          </div>
+        <form class="contact-form" #contactForm="ngForm" (ngSubmit)="submit(contactForm)">
+          <forge-text-field label="Name" name="name" autocomplete="name" maxlength="120" required [(ngModel)]="form.name" />
+          <forge-text-field label="Email" name="email" type="email" autocomplete="email" maxlength="254" required [(ngModel)]="form.email" />
+          <forge-select label="Reason" name="reason" [options]="reasons" [(ngModel)]="form.reason" />
+          <forge-text-field label="Message" name="message" multiline [rows]="6" maxlength="5000" required [(ngModel)]="form.message" />
           <button class="btn btn--primary" type="submit" [forgeBusy]="sending()" busyLabel="Opening…">Send message</button>
           <p class="sr-only" aria-live="polite">{{ sending() ? 'Opening your email app…' : '' }}</p>
         </form>

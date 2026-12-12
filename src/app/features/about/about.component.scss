@@ -115,7 +115,7 @@
 }
 .author-card__books li { margin-top: 10px; line-height: 1.4; }
 .author-card__books a { color: var(--color-ember); border-bottom: 1px solid currentColor; }
-.author-card__books a:hover { color: var(--color-ink); }
+@media (hover: hover) { .author-card__books a:hover { color: var(--color-ink); } }
 @media (max-width: 560px) {
   .author-card { grid-template-columns: 1fr; }
   .author-card__mark { width: 64px; height: 64px; font-size: 24px; }
