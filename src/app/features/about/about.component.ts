@@ -25,7 +25,7 @@ export class AboutComponent {
     {
       name: 'Naomi Ferris',
       role: 'Publisher & Editor-in-Chief',
-      bio: 'Acquires literary and historical fiction. At Forge since founding it in 2005.',
+      bio: 'Acquires literary and historical fiction. At N&D Forge since founding it in 2005.',
     },
     {
       name: 'Julian Cho',
@@ -41,7 +41,7 @@ export class AboutComponent {
 
   /** A real chronological sequence, so a numbered/dated list is appropriate here. */
   protected readonly milestones: Milestone[] = [
-    { year: '2005', text: 'Forge Publishers founded in Providence, Rhode Island.' },
+    { year: '2005', text: 'N&D Forge Publishers founded in Providence, Rhode Island.' },
     { year: '2006', text: 'First title published: a debut short-story collection.' },
     { year: '2012', text: 'Poetry list launched with our first annual open reading period.' },
     { year: '2019', text: 'Essays and memoir added as a dedicated list.' },

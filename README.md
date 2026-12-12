@@ -1,6 +1,6 @@
-# Forge Publishers
+# N&D Forge Publishers
 
-An Angular website for Forge Publishers: a home page that showcases the
+An Angular website for N&D Forge Publishers: a home page that showcases the
 catalog, an About page, a Contact page (with a submissions and rights
 section), and a shared header/footer across every page. Each book links
 to its own page at `/books/<slug>`.

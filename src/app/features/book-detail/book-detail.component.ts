@@ -20,7 +20,7 @@ export class BookDetailComponent {
 
   protected readonly book = computed(() => {
     const found = this.booksService.getBySlug(this.slug() ?? '');
-    if (found) this.titleService.setTitle(`${found.title} — Forge Publishers`);
+    if (found) this.titleService.setTitle(`${found.title} — N&D Forge Publishers`);
     return found;
   });
 

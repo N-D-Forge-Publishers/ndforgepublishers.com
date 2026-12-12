@@ -13,17 +13,17 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
-    title: 'Forge Publishers — Stories, forged to last.',
+    title: 'N&D Forge Publishers — Stories, forged to last.',
   },
   {
     path: 'about',
     loadComponent: () => import('./features/about/about.component').then((m) => m.AboutComponent),
-    title: 'About — Forge Publishers',
+    title: 'About — N&D Forge Publishers',
   },
   {
     path: 'contact',
     loadComponent: () => import('./features/contact/contact.component').then((m) => m.ContactComponent),
-    title: 'Contact — Forge Publishers',
+    title: 'Contact — N&D Forge Publishers',
   },
   {
     path: 'books/:slug',
@@ -34,6 +34,6 @@ export const routes: Routes = [
     path: '**',
     loadComponent: () =>
       import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent),
-    title: 'Page not found — Forge Publishers',
+    title: 'Page not found — N&D Forge Publishers',
   },
 ];

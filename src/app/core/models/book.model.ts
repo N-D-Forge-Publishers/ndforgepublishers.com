@@ -1,6 +1,7 @@
 export type Genre =
   | 'Literary Fiction'
   | 'Historical Fiction'
+  | 'Non Fiction'
   | 'Poetry'
   | 'Memoir'
   | 'Thriller'
@@ -23,4 +24,8 @@ export interface Book {
   formats: string[];
   /** Set true to feature it in the Home page's top row. */
   featured?: boolean;
+  /** Cover filename in src/assets (e.g. 'angular.png'). Omit to use the generated cover. */
+  image?: string;
+  /** Amazon product page, shown as a "Buy on Amazon" button on the book's page. */
+  amazonUrl?: string;
 }

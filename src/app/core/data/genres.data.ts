@@ -16,6 +16,10 @@ export const GENRE_META: Record<Genre, { cssVar: string; blurb: string }> = {
     cssVar: '--color-genre-historical',
     blurb: 'Research-grounded stories set against real periods.',
   },
+  'Non Fiction': {
+    cssVar: '--color-genre-historical',
+    blurb: 'Research-grounded stories set against real periods.',
+  },
   Poetry: {
     cssVar: '--color-genre-poetry',
     blurb: 'Single-author collections and select anthologies.',
