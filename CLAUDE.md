@@ -22,7 +22,7 @@ Angular 18 static marketing site for N&D Forge Publishers. All components are st
 - **Genres span three files that must stay in sync**: the `Genre` union in `core/models/book.model.ts`, the `GENRE_META` record in `core/data/genres.data.ts` (typed `Record<Genre, …>`, so a missing entry is a compile error), and a `--color-genre-*` CSS custom property in `:root` of `src/styles.scss`. Components look up `GENRE_META[genre].cssVar` to color-code tags.
 - **Theming**: all colors and fonts are CSS custom properties defined once in `:root` in `src/styles.scss`; component SCSS should reference these tokens rather than hard-coded values. Fonts (Fraunces, Source Serif 4, Inter) load from Google Fonts in `src/index.html`.
 - **Forms have no backend**: the contact form (`features/contact`) and newsletter signup (`shared/components/footer`) only confirm in the UI; each has a comment marking where to plug in a real submission endpoint.
-- **Assets**: `angular.json` has `"assets": []`, so files in `src/assets/` are not copied into the build unless that array is updated.
+- **Covers and buy links**: a book's optional `image` is a filename in `src/assets/` (copied to `assets/` in the build), referenced with a relative `'assets/' + image` path so it works under the GitHub Pages base href. Books without `image` fall back to the generated initials cover. An optional `amazonUrl` adds a "Buy on Amazon" button on the book's page.
 
 ## Deployment
 
