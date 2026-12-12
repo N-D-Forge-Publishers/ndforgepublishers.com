@@ -32,6 +32,14 @@
   --page-max: 1180px;
   --gutter: clamp(20px, 4vw, 64px);
   --radius: 3px;
+  --header-height: 76px;
+
+  /* --- Loading ------------------------------------------------------------ */
+  --skeleton-base:      rgba(33, 28, 22, 0.08);   /* on parchment */
+  --skeleton-highlight: rgba(255, 255, 255, 0.55);
+  --skeleton-base-dark:      rgba(237, 230, 214, 0.09); /* on char */
+  --skeleton-highlight-dark: rgba(237, 230, 214, 0.16);
+  --skeleton-duration: 1.4s;
 }
 
 /* ==========================================================================
@@ -39,6 +47,8 @@
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+/* Fragment targets (#catalog, #submissions…) land below the sticky header. */
+[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
 body {
   margin: 0;
   background: var(--color-parchment);
@@ -147,6 +157,88 @@ input, textarea, select { font: inherit; }
   color: var(--color-ink);
 }
 .btn--ghost-light:hover { border-color: var(--color-ember); color: var(--color-ember); }
+.btn--primary    { --busy-fg: var(--color-parchment-soft); }
+.btn--ghost-dark { --busy-fg: var(--color-parchment-soft); }
+.btn--ghost-light { --busy-fg: var(--color-ink); }
+
+/* ==========================================================================
+   LOADING — shared by the forgeBusy directive, skeletons and spinners
+   ========================================================================== */
+@keyframes forge-spin { to { transform: rotate(360deg); } }
+@keyframes forge-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+
+.spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: forge-spin 0.7s linear infinite;
+  vertical-align: -0.125em;
+}
+
+/* Busy button: the label keeps its space (no layout shift) but turns
+   transparent; a spinner and the busy label are drawn on top. */
+.btn.is-busy,
+.btn.is-busy:hover {
+  position: relative;
+  color: transparent;
+  cursor: progress;
+  transform: none;
+}
+.btn.is-busy::before,
+.btn.is-busy::after {
+  position: absolute;
+  top: 50%;
+  color: var(--busy-fg, currentColor);
+}
+.btn.is-busy::before {
+  content: '';
+  left: 14px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: forge-spin 0.7s linear infinite;
+}
+.btn.is-busy::after {
+  content: attr(data-busy-label);
+  left: 36px;
+  right: 10px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.skeleton {
+  display: block;
+  border-radius: var(--radius);
+  background: var(--skeleton-base)
+    linear-gradient(90deg, transparent 0%, var(--skeleton-highlight) 50%, transparent 100%) no-repeat;
+  background-size: 50% 100%;
+  animation: forge-shimmer var(--skeleton-duration) ease-in-out infinite;
+}
+.skeleton--dark {
+  background-color: var(--skeleton-base-dark);
+  background-image: linear-gradient(90deg, transparent 0%, var(--skeleton-highlight-dark) 50%, transparent 100%);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .section {
   padding: clamp(56px, 8vw, 108px) 0;
@@ -161,6 +253,14 @@ input, textarea, select { font: inherit; }
   margin-top: 14px;
 }
 .section-head p { margin-top: 16px; color: var(--color-ink-soft); font-size: 17.5px; }
+
+/* Section backgrounds — global because several pages use them. */
+.section--parchment-soft { background: var(--color-parchment-soft); }
+.section--char {
+  background: var(--color-char);
+  color: rgba(237, 230, 214, 0.85);
+}
+.section--char h2 { color: var(--color-parchment-soft); }
 
 .tag {
   display: inline-block;

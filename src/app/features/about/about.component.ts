@@ -1,13 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BooksService } from '../../core/services/books.service';
 import { SeoService } from '../../core/seo/seo.service';
-import { breadcrumbSchema, webPageSchema } from '../../core/seo/schema';
-
-interface TeamMember {
-  name: string;
-  role: string;
-  bio: string;
-}
+import { authorSchema, breadcrumbSchema, webPageSchema } from '../../core/seo/schema';
+import { AUTHOR } from '../../core/seo/site';
 
 interface Milestone {
   year: string;
@@ -22,16 +18,20 @@ interface Milestone {
   styleUrl: './about.component.scss',
 })
 export class AboutComponent {
+  protected readonly author = AUTHOR;
+  protected readonly books = inject(BooksService).getAll();
+
   constructor() {
     const title = 'About Us | N&D Forge Publishers, an Independent Press';
     const description =
-      'N&D Forge Publishers is an editor-owned independent press: we publish fewer books, more carefully, and stay involved long after publication. Meet the team.';
+      'N&D Forge Publishers is an editor-owned independent press: we publish fewer books, more carefully, and stay involved long after publication. Meet the author, Nnamdi Chidume.';
     inject(SeoService).update({
       title,
       description,
       path: 'about/',
       schema: [
         webPageSchema('AboutPage', 'about/', title, description),
+        authorSchema(),
         breadcrumbSchema([
           { name: 'Home', path: '' },
           { name: 'About', path: 'about/' },
@@ -39,25 +39,6 @@ export class AboutComponent {
       ],
     });
   }
-
-  /** Add, remove, or edit team members here — the About page updates automatically. */
-  protected readonly team: TeamMember[] = [
-    {
-      name: 'Naomi Ferris',
-      role: 'Publisher & Editor-in-Chief',
-      bio: 'Acquires literary and historical fiction. At N&D Forge since founding it in 2005.',
-    },
-    {
-      name: 'Julian Cho',
-      role: 'Senior Editor',
-      bio: 'Acquires poetry and essays. Previously an editor at two literary magazines.',
-    },
-    {
-      name: 'Rosa Delgado',
-      role: 'Managing Editor',
-      bio: 'Runs production and the submissions desk. The first read on every manuscript.',
-    },
-  ];
 
   /** A real chronological sequence, so a numbered/dated list is appropriate here. */
   protected readonly milestones: Milestone[] = [

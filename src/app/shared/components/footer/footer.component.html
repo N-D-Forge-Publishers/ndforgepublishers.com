@@ -31,7 +31,7 @@
       <ul>
         <li><a routerLink="/contact" fragment="submissions">Submission Guidelines</a></li>
         <li><a routerLink="/contact" fragment="rights">Rights &amp; Permissions</a></li>
-        <li><a routerLink="/about" fragment="team">Our Editors</a></li>
+        <li><a routerLink="/about" fragment="team">The Author</a></li>
       </ul>
     </div>
 
@@ -43,19 +43,22 @@
           the list. Nothing opened? Email <a [href]="'mailto:' + siteEmail">{{ siteEmail }}</a>.
         </p>
       } @else {
-        <form class="newsletter-form" (submit)="subscribe(); $event.preventDefault()">
+        <form class="newsletter-form" ngNativeValidate (ngSubmit)="subscribe()">
           <label class="sr-only" for="newsletter-email">Email address</label>
           <input
             id="newsletter-email"
             type="email"
             name="email"
             placeholder="you@example.com"
+            autocomplete="email"
+            maxlength="254"
             [(ngModel)]="email"
             required
           />
-          <button class="btn btn--primary" type="submit">Sign up</button>
+          <button class="btn btn--primary" type="submit" [forgeBusy]="sending()" busyLabel="Opening…">Sign up</button>
         </form>
         <p class="newsletter-note">One email a month. New titles, no noise.</p>
+        <p class="sr-only" aria-live="polite">{{ sending() ? 'Opening your email app…' : '' }}</p>
       }
     </div>
   </div>

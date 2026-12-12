@@ -1,10 +1,11 @@
 import { Book } from '../models/book.model';
-import { SITE, absoluteUrl } from './site';
+import { AUTHOR, SITE, absoluteUrl } from './site';
 
 /** schema.org builders. Each node has a stable @id so pages can cross-reference them. */
 
 const ORG_ID = absoluteUrl('#organization');
 const SITE_ID = absoluteUrl('#website');
+const AUTHOR_ID = absoluteUrl('about/#author');
 
 export function organizationSchema(): object {
   return {
@@ -27,6 +28,18 @@ export function websiteSchema(): object {
     description: SITE.description,
     inLanguage: 'en',
     publisher: { '@id': ORG_ID },
+  };
+}
+
+export function authorSchema(): object {
+  return {
+    '@type': 'Person',
+    '@id': AUTHOR_ID,
+    name: AUTHOR.name,
+    jobTitle: AUTHOR.role,
+    description: AUTHOR.bio[0],
+    url: absoluteUrl('about/#team'),
+    worksFor: { '@id': ORG_ID },
   };
 }
 
@@ -82,7 +95,10 @@ export function bookSchema(book: Book): object {
     url,
     name: book.title,
     description: book.description,
-    author: { '@type': 'Person', name: book.author },
+    author:
+      book.author === AUTHOR.name
+        ? { '@type': 'Person', '@id': AUTHOR_ID, name: book.author, url: absoluteUrl('about/#team') }
+        : { '@type': 'Person', name: book.author },
     publisher: { '@id': ORG_ID },
     inLanguage: 'en',
     genre: book.genre,

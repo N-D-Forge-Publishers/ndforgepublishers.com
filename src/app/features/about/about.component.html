@@ -61,19 +61,24 @@
 <section class="section" id="team">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Editorial Team</span>
-      <h2>Who reads your manuscript</h2>
-      <p>A small, working editorial team — no reading fees, no first readers you'll never meet.</p>
+      <span class="eyebrow">The Author</span>
+      <h2>Meet {{ author.name }}</h2>
     </div>
-    <div class="team-grid">
-      @for (person of team; track person.name) {
-        <div class="team-card">
-          <div class="team-card__mark">{{ person.name.charAt(0) }}</div>
-          <h3>{{ person.name }}</h3>
-          <p class="team-card__role">{{ person.role }}</p>
-          <p class="team-card__bio">{{ person.bio }}</p>
-        </div>
-      }
+    <div class="author-card">
+      <div class="author-card__mark" aria-hidden="true">NC</div>
+      <div class="author-card__body">
+        <h3>{{ author.name }}</h3>
+        <p class="author-card__role">{{ author.role }}</p>
+        @for (para of author.bio; track $index) {
+          <p class="author-card__bio">{{ para }}</p>
+        }
+        <h4 class="author-card__books-title">Books by {{ author.name }}</h4>
+        <ul class="author-card__books">
+          @for (book of books(); track book.slug) {
+            <li><a [routerLink]="['/books', book.slug]">{{ book.title }}</a></li>
+          }
+        </ul>
+      </div>
     </div>
   </div>
 </section>

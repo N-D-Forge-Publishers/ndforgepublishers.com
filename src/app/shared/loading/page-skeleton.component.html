@@ -1,0 +1,108 @@
+<span class="sr-only">Loading page…</span>
+
+@switch (kind()) {
+  @case ('home') {
+    <section class="sk-hero sk-hero--tall">
+      <div class="wrap sk-narrow">
+        <forge-skeleton tone="dark" width="55%" height="12px" />
+        <forge-skeleton class="sk-gap-lg" tone="dark" [lines]="2" width="80%" height="clamp(40px, 6vw, 68px)" />
+        <forge-skeleton class="sk-gap-lg" tone="dark" [lines]="3" height="1em" />
+        <div class="sk-actions">
+          <forge-skeleton shape="button" tone="dark" width="190px" />
+          <forge-skeleton shape="button" tone="dark" width="200px" />
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <forge-skeleton width="120px" height="12px" />
+        <forge-skeleton class="sk-gap" width="280px" height="34px" />
+        <div class="sk-grid sk-gap-lg">
+          @for (i of [1, 2, 3, 4]; track i) {
+            <forge-skeleton-card />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  @case ('book') {
+    <section class="section">
+      <div class="wrap">
+        <forge-skeleton width="260px" height="13px" />
+        <div class="sk-book sk-gap-lg">
+          <forge-skeleton class="sk-cover" shape="rect" ratio="5 / 7" />
+          <div>
+            <forge-skeleton shape="rect" width="96px" height="26px" />
+            <forge-skeleton class="sk-gap" [lines]="2" height="clamp(30px, 4vw, 44px)" />
+            <forge-skeleton class="sk-gap" width="200px" height="14px" />
+            <forge-skeleton class="sk-gap-lg" [lines]="7" height="1em" />
+            <div class="sk-specs sk-gap-lg">
+              @for (i of [1, 2, 3, 4]; track i) {
+                <div>
+                  <forge-skeleton width="60px" height="11px" />
+                  <forge-skeleton class="sk-gap-sm" width="110px" height="15px" />
+                </div>
+              }
+            </div>
+            <div class="sk-actions">
+              <forge-skeleton shape="button" width="170px" />
+              <forge-skeleton shape="button" width="190px" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+
+  @case ('contact') {
+    <section class="sk-hero">
+      <div class="wrap">
+        <forge-skeleton tone="dark" width="90px" height="12px" />
+        <forge-skeleton class="sk-gap-lg" tone="dark" width="min(420px, 80%)" height="clamp(36px, 5.5vw, 58px)" />
+        <forge-skeleton class="sk-gap-lg" tone="dark" width="min(520px, 90%)" height="1em" />
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap sk-contact">
+        <div>
+          <forge-skeleton width="220px" height="28px" />
+          @for (i of [1, 2, 3]; track i) {
+            <forge-skeleton class="sk-gap-lg" width="70px" height="11px" />
+            <forge-skeleton class="sk-gap-sm" shape="rect" width="100%" height="46px" />
+          }
+          <forge-skeleton class="sk-gap-lg" width="80px" height="11px" />
+          <forge-skeleton class="sk-gap-sm" shape="rect" width="100%" height="150px" />
+          <forge-skeleton class="sk-gap-lg" shape="button" width="160px" />
+        </div>
+        <div>
+          @for (i of [1, 2, 3, 4]; track i) {
+            <forge-skeleton class="sk-info" width="70px" height="11px" />
+            <forge-skeleton class="sk-gap-sm" [lines]="2" width="200px" height="0.95em" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  @default {
+    <section class="sk-hero">
+      <div class="wrap">
+        <forge-skeleton tone="dark" width="90px" height="12px" />
+        <forge-skeleton class="sk-gap-lg" tone="dark" [lines]="2" width="min(560px, 85%)" height="clamp(36px, 5.5vw, 58px)" />
+        <forge-skeleton class="sk-gap-lg" tone="dark" [lines]="3" width="min(600px, 95%)" height="1em" />
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap sk-two-col">
+        @for (i of [1, 2]; track i) {
+          <div>
+            <forge-skeleton width="110px" height="12px" />
+            <forge-skeleton class="sk-gap" width="220px" height="26px" />
+            <forge-skeleton class="sk-gap" [lines]="6" height="1em" />
+          </div>
+        }
+      </div>
+    </section>
+  }
+}
