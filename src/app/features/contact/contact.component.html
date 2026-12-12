@@ -46,7 +46,7 @@
             <label for="message">Message</label>
             <textarea id="message" name="message" rows="6" maxlength="5000" [(ngModel)]="form.message" required></textarea>
           </div>
-          <button class="btn btn--primary" type="submit" [forgeBusy]="sending()" busyLabel="Opening email…">Send message</button>
+          <button class="btn btn--primary" type="submit" [forgeBusy]="sending()" busyLabel="Opening…">Send message</button>
           <p class="sr-only" aria-live="polite">{{ sending() ? 'Opening your email app…' : '' }}</p>
         </form>
       }

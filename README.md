@@ -19,11 +19,12 @@ To build for production (every page is prerendered to static HTML, plus
 
 ```bash
 npm run build     # -> dist/forge-publishers/browser
-npm run deploy    # build, then replace docs/ (what GitHub Pages serves)
 ```
 
-The public URL is set in `site.config.json`. See `SEO.md` for GitHub
-Pages, HTTPS, Google Search Console and custom-domain setup.
+The site is hosted on Vercel, which runs this build on every push to
+`main` (settings in `vercel.json`). The public URL is Vercel's production
+domain unless `siteUrl` in `site.config.json` overrides it. See `SEO.md`
+for Vercel, custom-domain and Google Search Console setup.
 
 ## Adding a book
 
@@ -67,6 +68,9 @@ section and get its own color-coded tag on every book that uses it.
    it belongs there, the footer too.
 4. Call `SeoService.update()` in its constructor (title, description, path).
 5. Add the path to `STATIC_ROUTES` in `scripts/build.mjs`.
+6. Add a loading skeleton for it in
+   `src/app/shared/loading/page-skeleton.component.html` (and map its URL in
+   `skeletonFor()` in `src/app/core/loading/route-loading.service.ts`).
 
 ## Changing colors and fonts
 

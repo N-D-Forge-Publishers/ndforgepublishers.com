@@ -19,11 +19,12 @@ import { BusyDirective } from './busy.directive';
         <h1>We couldn't load this page.</h1>
         <p>Check your internet connection and try again.</p>
         <div class="route-error__actions">
-          <button class="btn btn--primary" type="button" [forgeBusy]="retrying()" busyLabel="Retrying…" (click)="retry()">
+          <button class="btn btn--primary" type="button" [forgeBusy]="retrying()" busyLabel="" (click)="retry()">
             Try again
           </button>
           <a class="btn btn--ghost-light" routerLink="/">Go to the home page</a>
         </div>
+        <p class="sr-only" aria-live="polite">{{ retrying() ? 'Reloading the page…' : '' }}</p>
       </div>
     </section>
   `,

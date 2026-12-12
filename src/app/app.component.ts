@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/components/header/header.component';
@@ -15,4 +16,11 @@ import { RouteErrorComponent } from './shared/loading/route-error.component';
 })
 export class AppComponent {
   protected readonly loading = inject(RouteLoadingService);
+
+  constructor() {
+    // Router anchor scrolling (#catalog, #submissions…) computes the position
+    // itself and ignores CSS scroll-margin, so clear the sticky header here
+    // (header height 76px + 16px breathing room; keep in sync with --header-height).
+    inject(ViewportScroller).setOffset([0, 92]);
+  }
 }

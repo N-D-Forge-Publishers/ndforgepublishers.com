@@ -7,8 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm install
 npm start          # ng serve, development config, http://localhost:4200 (no prerender)
-npm run build      # scripts/build.mjs: prerendered production build -> dist/forge-publishers/browser
-npm run deploy     # build, then replace docs/ (GitHub Pages source)
+npm run build      # scripts/build.mjs: prerendered production build -> dist/forge-publishers/browser (Vercel output)
+npm run deploy     # build, then replace docs/ (only for GitHub Pages hosting; production is Vercel)
 npm run images     # scripts/build-images.mjs: regenerate covers, icons, OG cards (macOS: Chrome + cwebp + sips)
 npm run watch      # development build in watch mode
 ```
@@ -23,7 +23,7 @@ Angular 18 static marketing site for N&D Forge Publishers. All components are st
 - **Data is static, single-sourced**: the catalog lives in `src/app/core/data/books.data.ts` (`BOOKS` array) and is read only through `BooksService` (`core/services/books.service.ts`), which wraps it in a signal. If the catalog moves to an API, only the service should change. A new book with a unique `slug` automatically appears in the home catalog grid, in "Featured Titles" if `featured: true`, and at `/books/<slug>`.
 - **Genres span three files that must stay in sync**: the `Genre` union in `core/models/book.model.ts`, the `GENRE_META` record in `core/data/genres.data.ts` (typed `Record<Genre, …>`, so a missing entry is a compile error), and a `--color-genre-*` CSS custom property in `:root` of `src/styles.scss`. Components look up `GENRE_META[genre].cssVar` to color-code tags.
 - **Theming**: all colors and fonts are CSS custom properties defined once in `:root` in `src/styles.scss`; component SCSS should reference these tokens rather than hard-coded values. Fonts (Fraunces, Source Serif 4, Inter) load from Google Fonts in `src/index.html`.
-- **Forms have no backend**: the contact form (`features/contact`) and newsletter signup (`shared/components/footer`) open a pre-filled `mailto:` to `SITE.email`.
+- **Forms have no backend**: the contact form (`features/contact`) and newsletter signup (`shared/components/footer`) call `openMailto()` (`core/mailto.ts`). Both use `ngNativeValidate` (FormsModule otherwise adds `novalidate`) and `(ngSubmit)`.
 - **Covers and buy links**: a book's optional `image` is a basename. The source is `design/covers/<image>.(png|jpg)` (not shipped); `npm run images` writes `src/assets/covers/<image>-400.webp`/`-800.webp` and `public/og/<slug>.jpg`. Templates reference them with relative `assets/...` paths so they resolve under the base href. Books without `image` fall back to the generated initials cover. Optional `amazonUrl` adds "Buy on Amazon"; `isbn` is print-only and Kindle-only books use `asin`.
 - **Static files**: `public/` is copied to the build root (favicons, icons, `site.webmanifest`, `og/` share cards); `src/assets/` is copied to `assets/`.
 
@@ -32,8 +32,15 @@ Angular 18 static marketing site for N&D Forge Publishers. All components are st
 - The production config prerenders (`server: src/main.server.ts`, `prerender.routesFile: routes.txt`). `scripts/build.mjs` writes `routes.txt` from `STATIC_ROUTES` plus every book slug (parsed from `books.data.ts` by `scripts/lib/catalog.mjs`), then post-processes: `404/index.html` → `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll`, and `CNAME` when `siteUrl` isn't on github.io. A new static page must be added to `STATIC_ROUTES`.
 - `main.server.ts` must pass the `BootstrapContext` through to `bootstrapApplication`. This Angular 18.2.14 build carries a backported SSR fix, and without it prerendering fails with `document is not defined`.
 - Code runs during prerender, so use `inject(DOCUMENT)` rather than `window`/`document` globals. `provideClientHydration()` reuses the prerendered DOM.
-- `src/app/core/seo/`: `site.ts` (`SITE`, `absoluteUrl`, which reads `/site.config.json`), `seo.service.ts` (title, description, canonical, robots, Open Graph/Twitter and a JSON-LD `@graph` that always includes Organization and WebSite), `schema.ts` (schema.org builders). Canonical paths end in `/` because GitHub Pages serves `<route>/index.html` there. `BookDetailComponent` updates SEO in an `effect()` because the router reuses it between book pages.
+- `src/app/core/seo/`: `site.ts` (`SITE`, `AUTHOR`, `absoluteUrl`; reads the gitignored `site.generated.json` written by `scripts/lib/site.mjs` on `prestart`/build from `SITE_URL` → `site.config.json` `siteUrl` → Vercel's `VERCEL_PROJECT_PRODUCTION_URL` → localhost), `seo.service.ts` (title, description, canonical, robots, Open Graph/Twitter and a JSON-LD `@graph` that always includes Organization and WebSite), `schema.ts` (schema.org builders). Canonical paths end in `/` to match `<route>/index.html` and `"trailingSlash": true` in `vercel.json`. `BookDetailComponent` updates SEO in an `effect()` because the router reuses it between book pages.
+
+## Loading states
+
+- `core/loading/route-loading.service.ts`: on client navigation, after 150ms without the lazy chunk, `AppComponent` swaps the page for `<forge-page-skeleton [kind]>` (home/book/contact/page; shown ≥300ms); a `NavigationError` (offline, or stale chunks after a redeploy) shows `<forge-route-error>`, whose retry does a full reload. The first (hydrating) navigation is ignored. New page types should get a matching skeleton in `shared/loading/page-skeleton.component.html` and a mapping in `skeletonFor()`.
+- `shared/loading/`: `SkeletonComponent` (text/circle/rect/button primitives), `SkeletonCardComponent` (matches `BookCardComponent`), `BusyDirective` (`[forgeBusy]` + `busyLabel` on `.btn` buttons; disables, aria-busy, spinner; keep the label no longer than the button text, or `busyLabel=""` for spinner only), `CoverImageDirective` (`forgeCoverImage` on cover `<img>`; `.is-loaded` hides the shimmer, `(coverError)` triggers the initials fallback).
+- Shared tokens and keyframes (`--skeleton-*`, `.skeleton`, `.spinner`, `.btn.is-busy`, `.sr-only`) are in `src/styles.scss`. The global reduced-motion rule disables their animation.
+- Router anchor scrolling ignores CSS `scroll-margin`; the sticky-header offset is set with `ViewportScroller.setOffset` in `AppComponent`.
 
 ## Deployment
 
-`docs/` holds a committed copy of the production build, served by GitHub Pages from `main` `/docs`. Refresh it with `npm run deploy`, never by hand. `src/index.html` keeps `<base href="/">` for dev; the build passes `--base-href` derived from `siteUrl` in `site.config.json` (currently `/ndforgepublishers.com/`). That file is the single place to change the public URL or add the Search Console verification token. `SEO.md` has the account-side setup steps.
+Production is Vercel: `vercel.json` sets `npm ci`, `npm run build`, output `dist/forge-publishers/browser`, `trailingSlash: true`, security headers and immutable caching for hashed JS/CSS; `package.json` `engines` pins Node 22 (Angular 18 doesn't support Node 23+). The base href comes from the site URL's path (`/` on Vercel). `docs/` is a leftover GitHub Pages copy and isn't used by Vercel. `SEO.md` has the account-side setup steps.

@@ -204,6 +204,9 @@ input, textarea, select { font: inherit; }
   border-radius: 50%;
   animation: forge-spin 0.7s linear infinite;
 }
+/* Spinner only (empty busyLabel), for narrow buttons. */
+.btn.is-busy[data-busy-label='']::before { left: 50%; margin-left: -7px; }
+.btn.is-busy[data-busy-label='']::after { content: none; }
 .btn.is-busy::after {
   content: attr(data-busy-label);
   left: 36px;

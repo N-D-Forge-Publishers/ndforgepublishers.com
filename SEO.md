@@ -16,52 +16,60 @@ What the code already does, and the steps that need your accounts.
   `site.webmanifest`.
 - **`sitemap.xml`** (with cover images) and **`robots.txt`**, regenerated on every build from
   the catalog.
-- **404**: GitHub Pages serves `404.html` with a real 404 status, marked `noindex`.
+- **404**: Vercel serves `404.html` with a real 404 status, marked `noindex`.
 - **Performance**: covers compressed from ~150–200 KB PNGs to 10–26 KB WebP with
   responsive `srcset`, explicit dimensions (no layout shift), lazy loading below the fold,
-  `fetchpriority="high"` on the book-page cover, Google Fonts CSS inlined at build time.
+  `fetchpriority="high"` on the book-page cover, Google Fonts CSS inlined at build time,
+  and long-lived caching for hashed JS/CSS (`vercel.json`).
+- **Loading states**: page skeletons on slow navigations, an error screen with retry if a
+  page fails to load, shimmer placeholders on covers (falling back to the generated
+  cover if an image fails), and busy states on form buttons.
 
 ## Publishing
 
 ```bash
-npm run deploy      # builds, prerenders, and replaces docs/
-git add -A && git commit -m "Deploy" && git push
+git add -A && git commit -m "…" && git push   # Vercel builds and deploys main
 ```
 
-## 1. GitHub Pages (one time)
+## 1. Vercel (one time)
 
-1. Repository → **Settings → Pages**.
-2. **Source**: *Deploy from a branch* → Branch **main**, folder **/docs** → Save.
-3. Tick **Enforce HTTPS** (this is how HTTPS is enforced; GitHub redirects http → https).
-4. The repository must be public, unless the organization is on a paid plan.
-5. After a minute the site is live at the URL in `site.config.json`
-   (`https://n-d-forge-publishers.github.io/ndforgepublishers.com/`).
+1. <https://vercel.com/new> → **Import** the `N-D-Forge-Publishers/ndforgepublishers.com`
+   repository.
+2. Leave every build setting as detected. `vercel.json` already sets the install command
+   (`npm ci`), build command (`npm run build`), output directory
+   (`dist/forge-publishers/browser`) and trailing-slash URLs, and `package.json` pins
+   Node 22.
+3. **Deploy**. Every push to `main` then redeploys production, and pull requests get preview
+   URLs. Vercel marks previews `noindex` automatically, so they never compete with the
+   real site.
+4. HTTPS is automatic on Vercel. `vercel.json` also sends a `Strict-Transport-Security`
+   header so browsers always use HTTPS.
+
+The public URL used in canonical tags, the sitemap and share previews is Vercel's
+production domain, picked up at build time from `VERCEL_PROJECT_PRODUCTION_URL`. To force a
+specific URL, set `"siteUrl"` in `site.config.json` or a `SITE_URL` environment variable in
+Vercel.
 
 ## 2. Custom domain (recommended)
 
-`robots.txt` only counts at the root of a domain, and a domain of your own builds
-authority that a `github.io` sub-path never will. When you own `ndforgepublishers.com`:
+A domain of your own builds authority that a `*.vercel.app` address never will.
 
-1. At your DNS provider add:
-   - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `AAAA` records for `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - `CNAME` for `www` → `n-d-forge-publishers.github.io`
-2. Set `"siteUrl": "https://ndforgepublishers.com/"` in `site.config.json`.
-3. `npm run images && npm run deploy`, commit and push. The build writes the `CNAME` file and
-   switches the base href to `/`.
-4. Settings → Pages → **Custom domain** `ndforgepublishers.com`, wait for the certificate,
-   then tick **Enforce HTTPS**.
-5. Re-do Search Console (step 3) for the new domain. Consider a *Domain* property (DNS
-   verification) so it covers `www` and `http` as well.
+1. Vercel → your project → **Settings → Domains** → add `ndforgepublishers.com` (and
+   `www.ndforgepublishers.com`, set to redirect to the apex).
+2. Add the DNS records Vercel shows at your domain registrar.
+3. **Redeploy** (Deployments → ⋯ → Redeploy) so the canonical URLs, sitemap and share
+   links switch to the new domain.
+4. Re-do Search Console (step 3) for the new domain. A *Domain* property with DNS
+   verification covers `www` and `http` as well.
 
 ## 3. Google Search Console
 
 1. Go to <https://search.google.com/search-console> → **Add property** → **URL prefix** →
-   paste the `siteUrl` from `site.config.json` exactly.
+   paste your production URL exactly, e.g. `https://ndforgepublishers.vercel.app/`.
 2. Choose **HTML tag**. Copy only the `content` value from the tag Google shows, e.g.
    `<meta name="google-site-verification" content="AbC123…">` → `AbC123…`.
 3. Put it in `site.config.json` → `"googleSiteVerification": "AbC123…"`.
-4. `npm run deploy`, commit, push, wait for Pages to update, then click **Verify**.
+4. Commit and push, wait for the Vercel deployment to finish, then click **Verify**.
 5. **Sitemaps** → submit `sitemap.xml`.
 6. **URL Inspection** → paste the home page and each book page → **Request indexing**.
 7. Optional: [Bing Webmaster Tools](https://www.bing.com/webmasters) → *Import from Google

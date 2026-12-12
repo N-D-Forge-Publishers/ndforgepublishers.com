@@ -5,7 +5,9 @@ import { Directive, input } from '@angular/core';
  *   <button class="btn btn--primary" [forgeBusy]="sending()" busyLabel="Sending…">Send</button>
  * While busy the button is disabled (no duplicate submits), marked aria-busy,
  * and shows a spinner plus `busyLabel` over its original label, which keeps its
- * space so the button doesn't change size. Styles: `.btn.is-busy` in styles.scss.
+ * space so the button doesn't change size — so keep `busyLabel` no longer than
+ * the label, or pass `busyLabel=""` for a centred spinner only (pair it with an
+ * aria-live status message). Styles: `.btn.is-busy` in styles.scss.
  */
 @Directive({
   selector: 'button[forgeBusy]',

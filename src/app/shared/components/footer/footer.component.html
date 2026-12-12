@@ -55,7 +55,7 @@
             [(ngModel)]="email"
             required
           />
-          <button class="btn btn--primary" type="submit" [forgeBusy]="sending()" busyLabel="Opening…">Sign up</button>
+          <button class="btn btn--primary" type="submit" [forgeBusy]="sending()" busyLabel="">Sign up</button>
         </form>
         <p class="newsletter-note">One email a month. New titles, no noise.</p>
         <p class="sr-only" aria-live="polite">{{ sending() ? 'Opening your email app…' : '' }}</p>
