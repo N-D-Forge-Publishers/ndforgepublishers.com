@@ -1,10 +1,14 @@
 <a class="card" [routerLink]="['/books', book().slug]">
-  <div class="cover" [style.--accent]="'var(' + genreVar() + ')'">
-    <span class="cover__spine"></span>
-    <span class="cover__genre">{{ book().genre }}</span>
-    <span class="cover__initials">{{ initials() }}</span>
-    <span class="cover__title">{{ book().title }}</span>
-    <span class="cover__author">{{ book().author }}</span>
+  <div class="cover" [class.cover--image]="book().image" [style.--accent]="'var(' + genreVar() + ')'">
+    @if (book().image; as image) {
+      <img class="cover__img" [src]="'assets/' + image" [alt]="'Cover of ' + book().title" loading="lazy" />
+    } @else {
+      <span class="cover__spine"></span>
+      <span class="cover__genre">{{ book().genre }}</span>
+      <span class="cover__initials">{{ initials() }}</span>
+      <span class="cover__title">{{ book().title }}</span>
+      <span class="cover__author">{{ book().author }}</span>
+    }
   </div>
 
   <div class="meta">

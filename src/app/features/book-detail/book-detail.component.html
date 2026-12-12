@@ -1,12 +1,16 @@
 @if (book(); as b) {
   <section class="section detail">
     <div class="wrap detail__grid">
-      <div class="cover" [style.--accent]="'var(' + genreVar() + ')'">
-        <span class="cover__spine"></span>
-        <span class="cover__genre">{{ b.genre }}</span>
-        <span class="cover__initials">{{ initials() }}</span>
-        <span class="cover__title">{{ b.title }}</span>
-        <span class="cover__author">{{ b.author }}</span>
+      <div class="cover" [class.cover--image]="b.image" [style.--accent]="'var(' + genreVar() + ')'">
+        @if (b.image; as image) {
+          <img class="cover__img" [src]="'assets/' + image" [alt]="'Cover of ' + b.title" />
+        } @else {
+          <span class="cover__spine"></span>
+          <span class="cover__genre">{{ b.genre }}</span>
+          <span class="cover__initials">{{ initials() }}</span>
+          <span class="cover__title">{{ b.title }}</span>
+          <span class="cover__author">{{ b.author }}</span>
+        }
       </div>
 
       <div class="detail__content">
@@ -24,7 +28,12 @@
         </dl>
 
         <div class="detail__actions">
-          <a class="btn btn--primary" routerLink="/contact">Request review copy</a>
+          @if (b.amazonUrl) {
+            <a class="btn btn--primary" [href]="b.amazonUrl" target="_blank" rel="noopener">Buy on Amazon</a>
+            <a class="btn btn--ghost-light" routerLink="/contact">Request review copy</a>
+          } @else {
+            <a class="btn btn--primary" routerLink="/contact">Request review copy</a>
+          }
           <a class="btn btn--ghost-light" routerLink="/contact" fragment="rights">Rights &amp; permissions</a>
         </div>
       </div>
