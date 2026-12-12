@@ -19,6 +19,7 @@ export class FooterComponent {
   private readonly doc = inject(DOCUMENT);
   protected readonly year = new Date().getFullYear();
   protected readonly siteEmail = SITE.email;
+  protected readonly address = SITE.address;
   protected email = '';
   protected readonly subscribed = signal(false);
   protected readonly sending = signal(false);

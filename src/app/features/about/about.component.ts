@@ -42,10 +42,10 @@ export class AboutComponent {
 
   /** A real chronological sequence, so a numbered/dated list is appropriate here. */
   protected readonly milestones: Milestone[] = [
-    { year: '2005', text: 'N&D Forge Publishers founded in Providence, Rhode Island.' },
-    { year: '2006', text: 'First title published: a debut short-story collection.' },
-    { year: '2012', text: 'Poetry list launched with our first annual open reading period.' },
-    { year: '2019', text: 'Essays and memoir added as a dedicated list.' },
-    { year: '2025', text: 'Forty-plus titles in print across six genres.' },
+    { year: '2021', text: 'N&D Forge Publishers founded in Nimo.' },
+    { year: 'Jul 2026', text: 'First title published: Array Methods in JavaScript.' },
+    { year: 'Aug 2026', text: 'Understanding React and Understanding Angular published.' },
+    { year: 'Nov 2026', text: 'Mathematics of Neural Network Back-propagation published.' },
+    { year: 'Dec 2026', text: 'Understanding JavaScript released on Kindle and in two print volumes.' },
   ];
 }

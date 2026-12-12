@@ -12,6 +12,15 @@ export const SITE = {
   googleSiteVerification: config.googleSiteVerification,
   email: 'kurtwanger40@gmail.com',
   locale: 'en_US',
+  foundingYear: 2021,
+  /** Shown in the footer and on the Contact page, and in Organization structured data. */
+  address: {
+    street: '11 FG Onyiuke Street',
+    area: 'Abba',
+    town: 'Nimo',
+    region: 'Anambra',
+    country: 'NG',
+  },
   description:
     'N&D Forge Publishers is an independent press publishing in-depth, practical books on JavaScript, Angular, React and the mathematics of machine learning.',
   /** Default social share card (public/og/site.jpg), 1200x630. */

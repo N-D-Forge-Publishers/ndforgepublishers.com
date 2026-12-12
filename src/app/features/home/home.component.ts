@@ -20,6 +20,7 @@ export class HomeComponent {
   protected readonly books = this.booksService.getAll();
   protected readonly featured = this.booksService.getFeatured();
   protected readonly genreEntries = Object.entries(GENRE_META);
+  protected readonly foundingYear = SITE.foundingYear;
 
   constructor() {
     const title = 'N&D Forge Publishers | Books on JavaScript, Angular, React & AI';

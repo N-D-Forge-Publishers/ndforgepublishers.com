@@ -101,9 +101,13 @@ Google rewards pages whose claims match the content. Review these, which describ
 fiction press rather than the current technical catalog:
 
 - Home hero and "Six genres" section (literary and historical fiction, poetry, memoir…).
-- About page: founding year 2005, the timeline, and the editorial team names and bios.
-- Office address "118 Foundry Row, Providence" (contact page and footer). It is kept out
-  of the structured data on purpose. Only publish a real address.
+- About page: "editor-owned", "six to ten books a year across six genres", and the
+  manuscript-submission copy.
+- Contact page office hours ("9am–5pm ET"). ET is a US time zone; the press is in Nimo.
+
+The founding year (2021), address (11 FG Onyiuke Street, Abba, Nimo) and timeline are
+real, and the address is also in the Organization structured data (`SITE.address` in
+`src/app/core/seo/site.ts`).
 
 ## 7. Backlink strategy
 

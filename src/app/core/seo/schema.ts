@@ -16,6 +16,15 @@ export function organizationSchema(): object {
     logo: { '@type': 'ImageObject', url: absoluteUrl('icons/icon-512.png'), width: 512, height: 512 },
     email: SITE.email,
     description: SITE.description,
+    foundingDate: String(SITE.foundingYear),
+    foundingLocation: { '@type': 'Place', name: SITE.address.town },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: `${SITE.address.street}, ${SITE.address.area}`,
+      addressLocality: SITE.address.town,
+      addressRegion: SITE.address.region,
+      addressCountry: SITE.address.country,
+    },
   };
 }
 

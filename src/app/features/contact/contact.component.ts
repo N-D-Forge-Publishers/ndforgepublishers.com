@@ -27,6 +27,7 @@ interface ContactForm {
 export class ContactComponent {
   private readonly doc = inject(DOCUMENT);
   protected readonly email = SITE.email;
+  protected readonly address = SITE.address;
   protected readonly reasons = [
     'General inquiry',
     'Manuscript submission',
