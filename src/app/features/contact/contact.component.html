@@ -12,9 +12,14 @@
     <div class="contact-form-col">
       <h2>Send a message</h2>
       @if (submitted()) {
-        <div class="success-panel">
-          <h3>Message sent.</h3>
-          <p>Thanks for writing in — we reply to every message within a few business days.</p>
+        <div class="success-panel" role="status">
+          <h3>Your message is ready to send.</h3>
+          <p>
+            Your email app should have opened with the message filled in — press send there
+            and we'll reply within a few business days. If nothing opened, email us directly at
+            <a [href]="'mailto:' + email">{{ email }}</a>.
+          </p>
+          <button class="btn btn--ghost-light" type="button" (click)="submitted.set(false)">Edit message</button>
         </div>
       } @else {
         <form class="contact-form" (submit)="submit(); $event.preventDefault()">

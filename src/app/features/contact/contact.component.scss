@@ -60,6 +60,8 @@
 }
 .success-panel h3 { font-size: 18px; }
 .success-panel p { margin-top: 8px; color: var(--color-ink-soft); }
+.success-panel a { color: var(--color-ember); text-decoration: underline; }
+.success-panel .btn { margin-top: 4px; }
 
 .contact-info-col {
   display: flex;

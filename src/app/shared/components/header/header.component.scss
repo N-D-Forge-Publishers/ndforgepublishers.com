@@ -19,6 +19,13 @@
   gap: 8px;
   line-height: 1;
 }
+.wordmark__logo {
+  align-self: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px var(--color-line-dark);
+}
 .wordmark__mark {
   font-family: var(--font-display);
   font-weight: 600;

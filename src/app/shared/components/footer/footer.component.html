@@ -2,6 +2,7 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <div class="wordmark">
+        <img class="wordmark__logo" src="assets/brand/logo-mark.svg" width="32" height="32" alt="" />
         <span class="wordmark__mark">N&D FORGE</span>
         <span class="wordmark__sub">Publishers</span>
       </div>
@@ -16,7 +17,7 @@
     </div>
 
     <div class="footer-col">
-      <h3 class="footer-col__title">Explore</h3>
+      <h2 class="footer-col__title">Explore</h2>
       <ul>
         <li><a routerLink="/">Home</a></li>
         <li><a routerLink="/" fragment="catalog">Catalog</a></li>
@@ -26,7 +27,7 @@
     </div>
 
     <div class="footer-col">
-      <h3 class="footer-col__title">For Authors</h3>
+      <h2 class="footer-col__title">For Authors</h2>
       <ul>
         <li><a routerLink="/contact" fragment="submissions">Submission Guidelines</a></li>
         <li><a routerLink="/contact" fragment="rights">Rights &amp; Permissions</a></li>
@@ -35,9 +36,12 @@
     </div>
 
     <div class="footer-col footer-col--newsletter">
-      <h3 class="footer-col__title">Stay in Print</h3>
+      <h2 class="footer-col__title">Stay in Print</h2>
       @if (subscribed()) {
-        <p class="newsletter-success">You're on the list — thank you.</p>
+        <p class="newsletter-success" role="status">
+          Your email app should have opened with a sign-up request — press send and you're on
+          the list. Nothing opened? Email <a [href]="'mailto:' + siteEmail">{{ siteEmail }}</a>.
+        </p>
       } @else {
         <form class="newsletter-form" (submit)="subscribe(); $event.preventDefault()">
           <label class="sr-only" for="newsletter-email">Email address</label>
@@ -59,8 +63,8 @@
   <div class="wrap footer-legal">
     <p>&copy; {{ year }} N&D Forge Publishers. All rights reserved.</p>
     <div class="footer-legal__links">
-      <a routerLink="/contact">Privacy</a>
-      <a routerLink="/contact">Terms</a>
+      <a routerLink="/privacy">Privacy</a>
+      <a routerLink="/contact">Contact</a>
     </div>
   </div>
 </footer>

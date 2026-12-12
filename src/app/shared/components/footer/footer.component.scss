@@ -16,6 +16,13 @@
   align-items: baseline;
   gap: 8px;
 }
+.wordmark__logo {
+  align-self: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px var(--color-line-dark);
+}
 .wordmark__mark {
   font-family: var(--font-display);
   font-weight: 600;
@@ -85,6 +92,7 @@
   font-size: 14.5px;
   color: var(--color-ember-soft);
 }
+.newsletter-success a { text-decoration: underline; }
 
 .sr-only {
   position: absolute;

@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SeoService } from '../../core/seo/seo.service';
+import { breadcrumbSchema, webPageSchema } from '../../core/seo/schema';
 
 interface TeamMember {
   name: string;
@@ -20,6 +22,24 @@ interface Milestone {
   styleUrl: './about.component.scss',
 })
 export class AboutComponent {
+  constructor() {
+    const title = 'About Us | N&D Forge Publishers, an Independent Press';
+    const description =
+      'N&D Forge Publishers is an editor-owned independent press: we publish fewer books, more carefully, and stay involved long after publication. Meet the team.';
+    inject(SeoService).update({
+      title,
+      description,
+      path: 'about/',
+      schema: [
+        webPageSchema('AboutPage', 'about/', title, description),
+        breadcrumbSchema([
+          { name: 'Home', path: '' },
+          { name: 'About', path: 'about/' },
+        ]),
+      ],
+    });
+  }
+
   /** Add, remove, or edit team members here — the About page updates automatically. */
   protected readonly team: TeamMember[] = [
     {

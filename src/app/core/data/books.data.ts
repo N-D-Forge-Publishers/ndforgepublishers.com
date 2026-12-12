@@ -18,16 +18,17 @@ export const BOOKS: Book[] = [
     author: 'Nnamdi Chidume',
     genre: 'Non Fiction',
     year: 2026,
+    datePublished: '2026-08-17',
     price: '$10.00',
     synopsis:
       'A deep, first-principles tour of modern Angular — Signals, standalone components, control flow, @defer, and the Ivy engine underneath.',
     description:
       "Angular has evolved dramatically. With standalone components, fine-grained Signals, modern control flow (@if, @for, @switch), and deferred loading (@defer), the framework is leaner, faster, and more expressive than ever. But when applications scale, memory leaks emerge, or performance drops, surface-level syntax isn't enough. Understanding Angular dissects the framework's memory models, compilation passes, reactive dependency graphs, and view reconciliation from first principles: the Ivy runtime's TView, LView, and TNode structures; Signals versus Zone.js change detection; custom attribute and structural directives (including building your own *ngFor); ViewContainerRef, TemplateRef, and multi-slot content projection; modern signal queries; and production hardening with OnPush and runOutsideAngular. Written for intermediate-to-advanced Angular developers, frontend architects, and TypeScript engineers.",
-    isbn: 'Kindle ASIN B0HFKMFZ18',
+    asin: 'B0HFKMFZ18',
     pages: 1056,
     formats: ['Kindle', 'Paperback'],
     featured: true,
-    image: 'angular.png',
+    image: 'angular',
     amazonUrl: 'https://www.amazon.com/dp/B0HFKMFZ18',
   },
   {
@@ -36,16 +37,17 @@ export const BOOKS: Book[] = [
     author: 'Nnamdi Chidume',
     genre: 'Non Fiction',
     year: 2026,
+    datePublished: '2026-08-07',
     price: '$5.00',
     synopsis:
       'Build real intuition for how React works — components, state and props, Hooks, and data flow — and start thinking like a senior React engineer.',
     description:
       "React powers the world's most responsive websites and applications, but learning it often feels like navigating a maze of setup tools, complex state models, and abstract patterns. Understanding React cuts through the noise with a clear blueprint of how React actually works under the hood. Rather than snippets to copy, it builds your core intuition: the component mindset, state and props and unidirectional data flow, a deep dive into Hooks well beyond useState and useEffect, connecting to external APIs and handling asynchronous data, rendering performance, and clean, production-ready patterns. For developers stepping into front-end frameworks for the first time and intermediate coders looking to solidify their mental model.",
-    isbn: 'Kindle ASIN B0H1LHJRQK',
+    asin: 'B0H1LHJRQK',
     pages: 754,
     formats: ['Kindle', 'Paperback'],
     featured: true,
-    image: 'react.png',
+    image: 'react',
     amazonUrl: 'https://www.amazon.com/dp/B0H1LHJRQK',
   },
   {
@@ -54,16 +56,17 @@ export const BOOKS: Book[] = [
     author: 'Nnamdi Chidume',
     genre: 'Non Fiction',
     year: 2026,
+    datePublished: '2026-12-09',
     price: '$5.00',
     synopsis:
       'Master the mechanics of JavaScript by following the ECMAScript specification step by step — values, scope, closures, the event loop, and more.',
     description:
       'JavaScript powers the modern web, but truly understanding how it works beneath the surface is what separates developers who copy and paste from developers who know exactly what their code will do. Understanding JavaScript takes you inside the language by following the ECMAScript specification step by step, with clear diagrams and examples you can run and verify yourself: values and memory (and why "primitives on the stack" is a myth), scope, hoisting, the temporal dead zone, closures, currying, and memoization, callbacks, promises, async/await, and the event loop, prototypes, private class fields, and coercion puzzles like [] + [], and the DOM, events, and professional tooling. Every chapter opens with learning objectives and closes with a summary and exercises. Written for self-taught developers, computer science students, and experienced engineers who want solid fundamentals.',
-    isbn: 'Kindle ASIN B0HVBV8BFW',
+    asin: 'B0HVBV8BFW',
     pages: 1040,
     formats: ['Kindle'],
     featured: true,
-    image: 'javascript.jpg',
+    image: 'javascript',
     amazonUrl: 'https://www.amazon.com/dp/B0HVBV8BFW',
   },
   {
@@ -72,6 +75,7 @@ export const BOOKS: Book[] = [
     author: 'Nnamdi Chidume',
     genre: 'Non Fiction',
     year: 2026,
+    datePublished: '2026-12-09',
     price: '$17.00',
     synopsis:
       'The first print volume of Understanding JavaScript, covering Parts I–III and chapters 1–29.',
@@ -80,7 +84,7 @@ export const BOOKS: Book[] = [
     isbn: '979-8150471467',
     pages: 541,
     formats: ['Hardcover', 'Paperback'],
-    image: 'javascript.jpg',
+    image: 'javascript',
     amazonUrl: 'https://www.amazon.com/dp/B0HVCW54GZ',
   },
   {
@@ -89,6 +93,7 @@ export const BOOKS: Book[] = [
     author: 'Nnamdi Chidume',
     genre: 'Non Fiction',
     year: 2026,
+    datePublished: '2026-12-09',
     price: '$15.81',
     synopsis:
       'The second print volume of Understanding JavaScript, covering chapters 30–54 plus the glossary and index.',
@@ -97,7 +102,7 @@ export const BOOKS: Book[] = [
     isbn: '979-8150472020',
     pages: 499,
     formats: ['Hardcover', 'Paperback'],
-    image: 'javascript.jpg',
+    image: 'javascript',
     amazonUrl: 'https://www.amazon.com/dp/B0HVD1TD5Z',
   },
   {
@@ -106,15 +111,16 @@ export const BOOKS: Book[] = [
     author: 'Nnamdi Chidume',
     genre: 'Non Fiction',
     year: 2026,
+    datePublished: '2026-07-10',
     price: '$9.00',
     synopsis:
       'Part of the Array Series: a structural deep dive into 30+ array methods, rebuilding each one from scratch to show how JavaScript engines really work.',
     description:
       "Most developers use map, filter, and reduce daily without understanding their memory footprint, computational complexity, or internal execution strategy. Array Methods in JavaScript is not an API reference — it is a structural deep dive into the ECMAScript specification. You'll build your own implementation of every major array method to reveal how engines like V8 and SpiderMonkey process data: granular analysis of over 30 methods, from push, pop, and shift to reduce, reduceRight, and flatMap; a clear ledger of which methods mutate in place and which don't; architectural case studies, including how Angular uses internal array pipelines; and the modern change-by-copy methods toSorted, toReversed, toSpliced, and with. For software engineers and systems designers who want authoritative control over their language.",
-    isbn: 'Kindle ASIN B0H8DFNTBX',
+    asin: 'B0H8DFNTBX',
     pages: 394,
     formats: ['Kindle'],
-    image: 'array_methods.png',
+    image: 'array_methods',
     amazonUrl: 'https://www.amazon.com/dp/B0H8DFNTBX',
   },
   {
@@ -123,16 +129,17 @@ export const BOOKS: Book[] = [
     author: 'Nnamdi Chidume',
     genre: 'Non Fiction',
     year: 2026,
+    datePublished: '2026-11-17',
     price: '$9.00',
     synopsis:
       'A gentle, step-by-step textbook that follows one small neural network through every calculation — if you can use a calculator, you can check every line.',
     description:
       'This book explains how a neural network calculates an answer and how it learns from its mistakes, using nothing more than multiplication, addition, and a few rules explained along the way. Part I builds the mathematical foundation: functions, linear algebra (scalars, vectors, matrices, and the affine transformation inside every layer), differential calculus, and the chain rule. Part II puts those tools to work on a single small network with two inputs, two hidden layers, and one output — following it forward to a prediction, running back-propagation by hand, adding activation functions and biases, and finally giving the network a memory to show how learning reaches back through time. Every chapter uses the same network and starting numbers, and nothing is hidden behind "it can be shown that". Written from five one-page hand-drawn notes, with every number recomputed and checked, and a plain-language glossary at the end.',
-    isbn: 'Kindle ASIN B0HS2CR19V',
+    asin: 'B0HS2CR19V',
     pages: 323,
     formats: ['Kindle', 'Paperback'],
     featured: true,
-    image: 'neural_network.jpg',
+    image: 'neural_network',
     amazonUrl: 'https://www.amazon.com/dp/B0HS2CR19V',
   },
   // {
