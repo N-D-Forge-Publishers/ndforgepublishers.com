@@ -40,7 +40,9 @@ export class SeoService {
     const imageAlt = page.imageAlt ?? `${SITE.name} — Stories, forged to last.`;
 
     this.title.setTitle(page.title);
-    this.setLink('canonical', url);
+    // A noindex page shouldn't nominate a canonical; it would contradict the noindex.
+    if (page.noindex) this.doc.head.querySelector('link[rel="canonical"]')?.remove();
+    else this.setLink('canonical', url);
 
     const tags: Array<[attr: 'name' | 'property', key: string, content: string]> = [
       ['name', 'description', description],

@@ -14,13 +14,16 @@ npm start
 
 Then open `http://localhost:4200`.
 
-To build for production:
+To build for production (every page is prerendered to static HTML, plus
+`sitemap.xml`, `robots.txt` and `404.html`):
 
 ```bash
-npm run build
+npm run build     # -> dist/forge-publishers/browser
+npm run deploy    # build, then replace docs/ (what GitHub Pages serves)
 ```
 
-Output goes to `dist/forge-publishers`.
+The public URL is set in `site.config.json`. See `SEO.md` for GitHub
+Pages, HTTPS, Google Search Console and custom-domain setup.
 
 ## Adding a book
 
@@ -34,8 +37,13 @@ unique `slug` (used in the URL, e.g. `the-quiet-furnace` becomes
 - in the "Full Catalog" grid on the home page
 - in "Featured Titles" too, if you set `featured: true`
 - at its own page, with the description, specs, and formats you gave it
+- in `sitemap.xml`, prerendered for search engines and link previews
 
-No other file needs to change.
+For a cover, put the image in `design/covers/<name>.png` (or `.jpg`), set
+`image: '<name>'` on the book, and run `npm run images` (needs Google
+Chrome and `brew install webp`). That writes compressed WebP covers and
+the book's social share card. Set `amazonUrl` to show a "Buy on Amazon"
+button.
 
 ## Adding a genre
 
@@ -57,6 +65,8 @@ section and get its own color-coded tag on every book that uses it.
 3. Add a link to it in the header
    (`src/app/shared/components/header/header.component.html`) and, if
    it belongs there, the footer too.
+4. Call `SeoService.update()` in its constructor (title, description, path).
+5. Add the path to `STATIC_ROUTES` in `scripts/build.mjs`.
 
 ## Changing colors and fonts
 
@@ -68,10 +78,10 @@ files.
 ## Wiring up the contact form and newsletter signup
 
 Both `src/app/features/contact/contact.component.ts` and
-`src/app/shared/components/footer/footer.component.ts` currently just
-confirm submission in the UI. Each has a short comment marking where
-to plug in a real backend (a form service like Formspree, your own
-API, a serverless function, a mailing-list provider, etc.).
+`src/app/shared/components/footer/footer.component.ts` open the visitor's
+email app with a pre-filled message to kurtwanger40@gmail.com. Each has a
+comment marking where to swap in a form service (Formspree, a mailing-list
+provider, etc.) to receive submissions directly.
 
 ## Project structure
 

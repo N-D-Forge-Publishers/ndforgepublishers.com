@@ -1,7 +1,17 @@
 <a class="card" [routerLink]="['/books', book().slug]">
   <div class="cover" [class.cover--image]="book().image" [style.--accent]="'var(' + genreVar() + ')'">
     @if (book().image; as image) {
-      <img class="cover__img" [src]="'assets/' + image" [alt]="'Cover of ' + book().title" loading="lazy" />
+      <img
+        class="cover__img"
+        [src]="'assets/covers/' + image + '-400.webp'"
+        [srcset]="'assets/covers/' + image + '-400.webp 400w, assets/covers/' + image + '-800.webp 800w'"
+        sizes="(max-width: 480px) 90vw, (max-width: 760px) 45vw, (max-width: 1080px) 31vw, 270px"
+        width="400"
+        height="560"
+        [alt]="'Cover of ' + book().title + ' by ' + book().author"
+        loading="lazy"
+        decoding="async"
+      />
     } @else {
       <span class="cover__spine"></span>
       <span class="cover__genre">{{ book().genre }}</span>

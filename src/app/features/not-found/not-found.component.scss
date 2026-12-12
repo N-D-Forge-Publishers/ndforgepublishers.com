@@ -4,4 +4,10 @@
 }
 .not-found h1 { margin-top: 12px; font-size: 32px; }
 .not-found p { margin-top: 12px; color: var(--color-ink-soft); }
-.not-found .btn { margin-top: 28px; }
+.not-found .btn { margin-top: 14px; }
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}

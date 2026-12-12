@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://n-d-forge-publishers.github.io/ndforgepublishers.com/sitemap.xml

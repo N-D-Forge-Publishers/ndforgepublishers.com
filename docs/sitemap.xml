@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/</loc>
+  </url>
+  <url>
+    <loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/about/</loc>
+  </url>
+  <url>
+    <loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/contact/</loc>
+  </url>
+  <url>
+    <loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/books/understanding-angular/</loc>
+    <image:image><image:loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/assets/covers/angular-800.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/books/understanding-react/</loc>
+    <image:image><image:loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/assets/covers/react-800.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/books/understanding-javascript/</loc>
+    <image:image><image:loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/assets/covers/javascript-800.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/books/understanding-javascript-volume-1/</loc>
+    <image:image><image:loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/assets/covers/javascript-800.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/books/understanding-javascript-volume-2/</loc>
+    <image:image><image:loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/assets/covers/javascript-800.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/books/array-methods-in-javascript/</loc>
+    <image:image><image:loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/assets/covers/array_methods-800.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/books/mathematics-of-neural-network-back-propagation/</loc>
+    <image:image><image:loc>https://n-d-forge-publishers.github.io/ndforgepublishers.com/assets/covers/neural_network-800.webp</image:loc></image:image>
+  </url>
+</urlset>

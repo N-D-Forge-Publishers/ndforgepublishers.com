@@ -99,7 +99,8 @@
 }
 .guideline-card h3 { font-size: 16px; }
 .guideline-card p { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--color-ink-soft); }
-.guideline-card a { color: var(--color-ember); border-bottom: 1px solid currentColor; }
+.guideline-card a,
+#rights a { color: var(--color-ember); border-bottom: 1px solid currentColor; }
 @media (max-width: 820px) {
   .guidelines-grid { grid-template-columns: 1fr; }
 }

@@ -1,9 +1,27 @@
 @if (book(); as b) {
   <section class="section detail">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/" fragment="catalog">Catalog</a></li>
+          <li aria-current="page">{{ shortTitle() }}</li>
+        </ol>
+      </nav>
+    </div>
     <div class="wrap detail__grid">
       <div class="cover" [class.cover--image]="b.image" [style.--accent]="'var(' + genreVar() + ')'">
         @if (b.image; as image) {
-          <img class="cover__img" [src]="'assets/' + image" [alt]="'Cover of ' + b.title" />
+          <img
+            class="cover__img"
+            [src]="'assets/covers/' + image + '-800.webp'"
+            [srcset]="'assets/covers/' + image + '-400.webp 400w, assets/covers/' + image + '-800.webp 800w'"
+            sizes="(max-width: 760px) min(320px, 90vw), 340px"
+            width="400"
+            height="560"
+            [alt]="'Cover of ' + b.title + ' by ' + b.author"
+            fetchpriority="high"
+          />
         } @else {
           <span class="cover__spine"></span>
           <span class="cover__genre">{{ b.genre }}</span>
@@ -14,7 +32,6 @@
       </div>
 
       <div class="detail__content">
-        <a class="back-link" routerLink="/" fragment="catalog">&larr; Back to catalog</a>
         <span class="tag" [style.background]="'var(' + genreVar() + ')'">{{ b.genre }}</span>
         <h1>{{ b.title }}</h1>
         <p class="detail__author">by {{ b.author }} &middot; {{ b.year }}</p>
@@ -23,7 +40,11 @@
         <dl class="specs">
           <div><dt>Price</dt><dd>{{ b.price }}</dd></div>
           <div><dt>Pages</dt><dd>{{ b.pages }}</dd></div>
-          <div><dt>ISBN</dt><dd>{{ b.isbn }}</dd></div>
+          @if (b.isbn) {
+            <div><dt>ISBN</dt><dd>{{ b.isbn }}</dd></div>
+          } @else if (b.asin) {
+            <div><dt>ASIN</dt><dd>{{ b.asin }}</dd></div>
+          }
           <div><dt>Formats</dt><dd>{{ b.formats.join(', ') }}</dd></div>
         </dl>
 
@@ -39,6 +60,23 @@
       </div>
     </div>
   </section>
+
+  @if (moreBooks().length) {
+    <section class="section section--parchment-soft">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Keep Reading</span>
+          <h2>More from N&amp;D Forge</h2>
+        </div>
+        <div class="more-grid">
+          @for (other of moreBooks(); track other.slug) {
+            <forge-book-card [book]="other" />
+          }
+        </div>
+        <a class="more-link" routerLink="/" fragment="catalog">See the full catalog &rarr;</a>
+      </div>
+    </section>
+  }
 } @else {
   <section class="section not-found">
     <div class="wrap">

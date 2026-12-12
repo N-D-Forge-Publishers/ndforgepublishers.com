@@ -1,0 +1,53 @@
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow eyebrow--on-dark">Privacy</span>
+    <h1>Privacy policy</h1>
+    <p>Short version: we don't track you, and we only see what you choose to email us.</p>
+    <div class="ember-rule"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+    <p class="prose__updated">Last updated: December 12, 2026</p>
+
+    <h2>What this website collects</h2>
+    <p>
+      Nothing directly. This is a static website: there are no accounts, no cookies, and no
+      analytics or advertising trackers.
+    </p>
+
+    <h2>Contact form and newsletter sign-up</h2>
+    <p>
+      Neither form sends data to us on its own. Each one opens your email app with a message
+      addressed to <a [href]="'mailto:' + email">{{ email }}</a>, and we only receive it if you
+      press send. We use what you send — your name, email address and message — to reply to
+      you or, for newsletter sign-ups, to email you about new titles. We don't sell or share it.
+      To be removed from the newsletter or have your emails deleted, write to the same address.
+    </p>
+
+    <h2>Third-party services</h2>
+    <ul>
+      <li>
+        <strong>Hosting.</strong> The site is hosted on GitHub Pages, which may log technical
+        data such as IP addresses for security. See GitHub's privacy statement.
+      </li>
+      <li>
+        <strong>Fonts.</strong> Typefaces are loaded from Google Fonts, so your browser
+        requests them from Google's servers.
+      </li>
+      <li>
+        <strong>Amazon.</strong> "Buy on Amazon" links take you to Amazon, whose own privacy
+        notice applies there.
+      </li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p>
+      Email <a [href]="'mailto:' + email">{{ email }}</a> or use the
+      <a routerLink="/contact">contact page</a>.
+    </p>
+    </div>
+  </div>
+</section>

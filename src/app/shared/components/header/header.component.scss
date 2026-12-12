@@ -61,12 +61,11 @@
   color: var(--color-parchment-soft);
   border-color: var(--color-ember);
 }
-.nav__cta {
+.nav a.nav__cta,
+.nav a.nav__cta:hover {
   border: none;
   padding: 10px 20px;
-}
-.nav__cta:hover {
-  border: none;
+  color: var(--color-parchment-soft);
 }
 
 .menu-toggle {
